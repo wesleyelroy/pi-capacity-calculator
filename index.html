@@ -4,48 +4,106 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PI Planning — Team Capacity Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --primary:       #5E2D8E;
-            --primary-dark:  #3D1A6E;
-            --primary-light: #9B6BD4;
-            --accent:        #3B9AD9;
-            --bg:            #F4F6FB;
+            /* ── Van Vulpen brand palette ─────────────── */
+            --vv-green:         #5AB891;
+            --vv-teal:          #55ADA3;
+            --vv-red:           #E63D17;
+            --vv-navy:          #012A3B;
+            --vv-orange:        #F0852F;
+            --vv-teal-deep:     #017978;
+            --vv-mint:          #A8E3CA;
+            --vv-mint-pale:     #EDFCF0;
+
+            /* Tints & shades */
+            --vv-navy-700:      #0a3a4d;
+            --vv-teal-deep-700: #015e5d;
+            --vv-teal-deep-50:  #e3f2f1;
+            --vv-red-700:       #c43210;
+            --vv-red-50:        #fdeae5;
+            --vv-orange-50:     #fef1e4;
+
+            /* Neutrals */
+            --vv-gray-50:  #f7f9fa;
+            --vv-gray-100: #eef2f4;
+            --vv-gray-200: #e1e7ea;
+            --vv-gray-300: #cdd6db;
+            --vv-gray-400: #a7b4bb;
+            --vv-gray-500: #7b8a92;
+            --vv-gray-600: #586871;
+            --vv-gray-800: #243239;
+
+            /* Semantic */
+            --vv-danger:     #d64531;
+            --vv-warning:    #e8920f;
+            --vv-warning-bg: #fbe9c8;
+            --vv-info:       #2a8fc4;
+            --vv-info-bg:    #e2f0f8;
+
+            /* Typography (brand: Kumbh Sans headings, Nunito Sans body) */
+            --font-heading: 'Kumbh Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-body:    'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+            /* ── Semantic aliases ─────────────────────── */
+            --primary:       var(--vv-teal-deep);
+            --primary-dark:  var(--vv-teal-deep-700);
+            --accent:        var(--vv-info);
+            --bg:            var(--vv-gray-50);
             --card:          #FFFFFF;
-            --border:        #E2E8F0;
-            --text:          #1A2340;
-            --text-muted:    #6B7A99;
-            --success:       #22C55E;
-            --warning:       #F59E0B;
-            --danger:        #EF4444;
-            --radius:        12px;
-            --shadow:        0 2px 12px rgba(94, 45, 142, 0.08);
+            --border:        var(--vv-gray-200);
+            --border-input:  var(--vv-gray-300);
+            --text:          var(--vv-gray-800);
+            --text-strong:   var(--vv-navy);
+            --text-muted:    var(--vv-gray-500);
+            --success:       #1f7a52;
+            --warning:       var(--vv-warning);
+            --warning-text:  #a96a08;
+            --danger:        var(--vv-danger);
+
+            --radius-sm:   6px;
+            --radius-md:   10px;
+            --radius:      14px;
+            --radius-pill: 999px;
+            --shadow-xs:  0 1px 2px rgba(1, 42, 59, 0.06);
+            --shadow:     0 1px 3px rgba(1, 42, 59, 0.08), 0 1px 2px rgba(1, 42, 59, 0.04);
+            --shadow-md:  0 4px 12px rgba(1, 42, 59, 0.08), 0 2px 4px rgba(1, 42, 59, 0.05);
+            --focus-ring: rgba(1, 121, 120, 0.35);
+            --dur-fast: 120ms;
+            --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--font-body);
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* ── Header ────────────────────────────────── */
+        /* ── Header (Van Vulpen: white app bar) ─────── */
         header {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
-            color: white;
-            padding: 22px 32px;
+            background: var(--card);
+            color: var(--text-strong);
+            padding: 12px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 4px 20px rgba(61, 26, 110, 0.35);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-xs);
             position: sticky;
             top: 0;
             z-index: 100;
         }
-        header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
-        header p  { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+        .header-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .header-brand img, .header-brand svg { height: 36px; width: auto; display: block; flex-shrink: 0; }
+        header h1 { font-family: var(--font-heading); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--text-strong); }
+        header p  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
         .header-actions { display: flex; gap: 10px; }
 
         /* ── Layout ─────────────────────────────────── */
@@ -67,14 +125,14 @@
             overflow: hidden;
         }
         .card-header {
-            padding: 18px 24px;
+            padding: 16px 24px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #FAFBFF;
+            background: var(--card);
         }
-        .card-header h2 { font-size: 15px; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 0; }
+        .card-header h2 { font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--text-strong); display: flex; align-items: center; gap: 0; }
         .card-body  { padding: 24px; }
 
         .section-badge {
@@ -85,6 +143,7 @@
             background: var(--primary);
             color: white;
             border-radius: 50%;
+            font-family: var(--font-body);
             font-size: 12px;
             font-weight: 700;
             margin-right: 10px;
@@ -95,11 +154,9 @@
         .form-group { margin-bottom: 16px; }
         label {
             display: block;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
+            color: var(--text-strong);
             margin-bottom: 6px;
         }
         input[type="text"],
@@ -107,63 +164,67 @@
         input[type="date"],
         select {
             width: 100%;
-            padding: 9px 13px;
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border-input);
+            border-radius: var(--radius-md);
             font-size: 14px;
             color: var(--text);
             background: white;
-            transition: border-color 0.15s, box-shadow 0.15s;
+            transition: border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
             outline: none;
             font-family: inherit;
         }
         input:focus, select:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(94, 45, 142, 0.12);
+            box-shadow: 0 0 0 3px var(--focus-ring);
         }
 
         /* ── Buttons ────────────────────────────────── */
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 9px 18px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
+            justify-content: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 18px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
             cursor: pointer;
-            border: none;
-            transition: all 0.15s;
-            font-family: inherit;
+            border: 1.5px solid transparent;
+            transition: background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+            font-family: var(--font-body);
             white-space: nowrap;
         }
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(94,45,142,0.25); }
+        .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
         .btn-ghost {
-            background: transparent;
-            border: 1.5px solid rgba(255,255,255,0.35);
-            color: rgba(255,255,255,0.9);
+            background: var(--card);
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
         }
-        .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+        .btn-ghost:hover { background: var(--vv-teal-deep-50); }
         .btn-danger {
             background: transparent;
             border: none;
             color: var(--text-muted);
+            height: auto;
             padding: 6px 8px;
             font-size: 15px;
             line-height: 1;
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
         }
-        .btn-danger:hover { color: var(--danger); background: #FEF2F2; }
+        .btn-danger:hover { color: var(--vv-red-700); background: var(--vv-red-50); }
 
         /* ── Info box ───────────────────────────────── */
         .info-box {
-            background: #EDE9FE;
-            border-left: 4px solid var(--primary);
+            background: var(--vv-mint-pale);
+            border-left: 4px solid var(--vv-green);
             padding: 11px 15px;
-            border-radius: 0 8px 8px 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
             font-size: 13px;
-            color: var(--primary-dark);
+            color: var(--vv-navy-700);
             margin-bottom: 18px;
             line-height: 1.5;
         }
@@ -205,20 +266,20 @@
         }
         .avatar-sm { width: 26px; height: 26px; font-size: 10px; }
 
-        /* Role badge */
+        /* Role badge (Van Vulpen soft badge tones) */
         .role-pill {
             display: inline-flex;
             align-items: center;
-            padding: 2px 9px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 700;
             flex-shrink: 0;
         }
-        .role-Developer   { background: #EDE9FE; color: #5B21B6; }
-        .role-Tester      { background: #DBEAFE; color: #1D4ED8; }
-        .role-ScrumMaster { background: #FEF3C7; color: #92400E; }
-        .role-ProductOwner{ background: #FCE7F3; color: #9D174D; }
+        .role-Developer   { background: var(--vv-teal-deep-50); color: var(--vv-teal-deep); }
+        .role-Tester      { background: var(--vv-info-bg); color: #1d6c95; }
+        .role-ScrumMaster { background: var(--vv-warning-bg); color: #a96a08; }
+        .role-ProductOwner{ background: var(--vv-orange-50); color: #b45a12; }
 
         /* ── Add member form ────────────────────────── */
         .add-member-form {
@@ -252,12 +313,12 @@
         .pts-chip {
             display: inline-flex;
             align-items: center;
-            padding: 2px 8px;
-            border-radius: 20px;
+            padding: 2px 10px;
+            border-radius: var(--radius-pill);
             font-size: 11px;
             font-weight: 700;
-            background: #EDE9FE;
-            color: var(--primary);
+            background: var(--vv-teal-deep-50);
+            color: var(--vv-teal-deep);
             white-space: nowrap;
         }
 
@@ -277,21 +338,19 @@
             align-items: center;
             gap: 8px;
             padding: 10px 14px;
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
+            border: 1.5px solid var(--border-input);
+            border-radius: var(--radius-md);
             cursor: pointer;
-            text-transform: none;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text);
-            letter-spacing: 0;
-            transition: all 0.15s;
+            transition: border-color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
         }
         .radio-option input:checked + label {
             border-color: var(--primary);
-            background: #F4EEFF;
+            background: var(--vv-teal-deep-50);
             color: var(--primary);
-            font-weight: 600;
+            font-weight: 700;
         }
         .radio-dot {
             width: 16px; height: 16px;
@@ -317,16 +376,17 @@
         }
 
         .sprint-card {
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
             overflow: hidden;
             background: white;
-            transition: box-shadow 0.15s;
+            box-shadow: var(--shadow-xs);
+            transition: box-shadow var(--dur-fast) var(--ease-standard);
         }
-        .sprint-card:hover { box-shadow: 0 4px 18px rgba(94,45,142,0.1); }
+        .sprint-card:hover { box-shadow: var(--shadow-md); }
 
         .sprint-card-header {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            background: var(--vv-navy);
             color: white;
             padding: 14px 18px;
             display: flex;
@@ -339,20 +399,20 @@
             border: none;
             border-bottom: 1px solid rgba(255,255,255,0.3);
             color: white;
+            font-family: var(--font-heading);
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 600;
             width: 140px;
             outline: none;
             padding: 0 0 2px;
-            font-family: inherit;
         }
         .sprint-name-input::placeholder { color: rgba(255,255,255,0.5); }
         .sprint-dates-display { font-size: 11px; opacity: 0.75; margin-top: 4px; }
 
         .capacity-chip {
-            background: rgba(255,255,255,0.18);
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 20px;
+            background: var(--vv-mint);
+            color: var(--vv-navy);
+            border-radius: var(--radius-pill);
             padding: 4px 13px;
             font-size: 15px;
             font-weight: 700;
@@ -376,7 +436,7 @@
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.08em;
             margin-bottom: 4px;
         }
         .sprint-date-field input {
@@ -412,11 +472,11 @@
         .deduction-bar {
             margin-top: 10px;
             padding: 8px 11px;
-            background: #FFFBEB;
-            border: 1px solid #FDE68A;
-            border-radius: 8px;
+            background: var(--vv-warning-bg);
+            border: 1px solid rgba(232, 146, 15, 0.35);
+            border-radius: var(--radius-md);
             font-size: 12px;
-            color: #92400E;
+            color: var(--warning-text);
             display: flex;
             justify-content: space-between;
         }
@@ -427,14 +487,14 @@
             border-collapse: collapse;
         }
         table.overview th {
-            background: var(--primary-dark);
+            background: var(--vv-navy);
             color: white;
             padding: 11px 16px;
             text-align: left;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.06em;
         }
         table.overview td {
             padding: 11px 16px;
@@ -443,28 +503,29 @@
             vertical-align: middle;
         }
         table.overview tr:last-child td { border-bottom: none; }
-        table.overview tbody tr:nth-child(even) td { background: #FAFBFF; }
+        table.overview tbody tr:nth-child(even) td { background: var(--vv-gray-50); }
         .total-row td {
-            background: #F0EBF8 !important;
+            background: var(--vv-mint-pale) !important;
             font-weight: 700;
-            border-top: 2px solid var(--primary);
+            color: var(--text-strong);
+            border-top: 2px solid var(--vv-green);
         }
 
         .pts-value { font-weight: 700; font-size: 15px; }
         .pts-high    { color: var(--success); }
-        .pts-medium  { color: var(--warning); }
+        .pts-medium  { color: var(--warning-text); }
         .pts-low     { color: var(--danger); }
 
         .progress-bar {
-            background: #E8ECF0;
-            border-radius: 20px;
+            background: var(--vv-gray-200);
+            border-radius: var(--radius-pill);
             height: 7px;
             width: 90px;
             overflow: hidden;
         }
         .progress-fill {
             height: 100%;
-            border-radius: 20px;
+            border-radius: var(--radius-pill);
             transition: width 0.3s;
         }
 
@@ -503,9 +564,15 @@
 <body>
 
 <header>
-    <div>
-        <h1>PI Planning &mdash; Team Capacity Calculator</h1>
-        <p>SAFe&reg; Scaled Agile Framework &bull; Data wordt lokaal opgeslagen</p>
+    <div class="header-brand">
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" role="img" aria-label="Van Vulpen">
+            <path d="M4 9 L16 39 L28 9" stroke="#017978" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M20 9 L32 39 L44 9" stroke="#F0852F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div>
+            <h1>PI Planning &mdash; Team Capacity Calculator</h1>
+            <p>SAFe&reg; Scaled Agile Framework &bull; Data wordt lokaal opgeslagen</p>
+        </div>
     </div>
     <div class="header-actions no-print">
         <button class="btn btn-ghost" onclick="resetAll()">&#8635; Reset</button>
@@ -652,7 +719,7 @@ let nextId = 1;
 // ═══════════════════════════════════════════════
 // AVATAR
 // ═══════════════════════════════════════════════
-const COLORS = ['#5E2D8E','#3B9AD9','#22C55E','#F59E0B','#EF4444','#8B5CF6','#06B6D4','#EC4899','#14B8A6','#6366F1'];
+const COLORS = ['#017978','#5AB891','#012A3B','#F0852F','#55ADA3','#2a8fc4','#E63D17','#e8920f','#0a3a4d','#7b8a92'];
 function avatarColor(id) { return COLORS[(id - 1) % COLORS.length]; }
 function initials(name) {
     return name.trim().split(/\s+/).map(w => w[0]).join('').toUpperCase().slice(0, 2);
@@ -703,9 +770,9 @@ function ptsClass(capacity, base) {
 }
 
 function progressColor(capacity, base) {
-    if (base === 0) return '#E8ECF0';
+    if (base === 0) return 'var(--vv-gray-200)';
     const r = capacity / base;
-    if (r >= 0.85) return 'var(--success)';
+    if (r >= 0.85) return 'var(--vv-green)';
     if (r >= 0.60) return 'var(--warning)';
     return 'var(--danger)';
 }
@@ -749,7 +816,7 @@ function addMember() {
     if (!name) {
         nameEl.focus();
         nameEl.style.borderColor = 'var(--danger)';
-        nameEl.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.15)';
+        nameEl.style.boxShadow = '0 0 0 3px rgba(214,69,49,0.18)';
         setTimeout(() => { nameEl.style.borderColor = ''; nameEl.style.boxShadow = ''; }, 1800);
         return;
     }
@@ -978,9 +1045,9 @@ function renderOverview() {
             <td style="font-weight:600;">${sp.name}</td>
             <td style="color:var(--text-muted);font-size:13px;">${dateStr}</td>
             <td>${fmtPts(base)} pts</td>
-            <td style="color:var(--warning);">${vac > 0 ? `&minus;${fmtPts(vac)} pts` : '&mdash;'}</td>
-            <td><span style="font-size:13px;color:#3B9AD9;font-weight:600;">${fmtPts(nfPts)} pts</span></td>
-            <td><span style="font-size:13px;color:#EF4444;font-weight:600;">${fmtPts(bugPts)} pts</span></td>
+            <td style="color:var(--warning-text);">${vac > 0 ? `&minus;${fmtPts(vac)} pts` : '&mdash;'}</td>
+            <td><span style="font-size:13px;color:var(--vv-info);font-weight:600;">${fmtPts(nfPts)} pts</span></td>
+            <td><span style="font-size:13px;color:var(--vv-danger);font-weight:600;">${fmtPts(bugPts)} pts</span></td>
             <td><span class="pts-value ${cls}">${fmtPts(netto)} pts</span></td>
             <td>
                 <div style="display:flex;align-items:center;gap:8px;">
@@ -1012,9 +1079,9 @@ function renderOverview() {
                 <tr class="total-row">
                     <td colspan="2">&#931; Totaal PI</td>
                     <td>${fmtPts(Math.round(base * state.sprints.length * 10) / 10)} pts</td>
-                    <td style="color:var(--warning);">${totalVac > 0 ? `&minus;${fmtPts(Math.round(totalVac * 10) / 10)} pts` : '&mdash;'}</td>
-                    <td><span class="pts-value" style="color:#3B9AD9;">${fmtPts(Math.round(totalNF * 10) / 10)} pts</span></td>
-                    <td><span class="pts-value" style="color:#EF4444;">${fmtPts(Math.round(totalBugs * 10) / 10)} pts</span></td>
+                    <td style="color:var(--warning-text);">${totalVac > 0 ? `&minus;${fmtPts(Math.round(totalVac * 10) / 10)} pts` : '&mdash;'}</td>
+                    <td><span class="pts-value" style="color:var(--vv-info);">${fmtPts(Math.round(totalNF * 10) / 10)} pts</span></td>
+                    <td><span class="pts-value" style="color:var(--vv-danger);">${fmtPts(Math.round(totalBugs * 10) / 10)} pts</span></td>
                     <td><span class="pts-value" style="color:var(--primary);">${fmtPts(Math.round(totalNetto * 10) / 10)} pts</span></td>
                     <td></td>
                 </tr>
